@@ -14,6 +14,8 @@ Component [label="{abstract Component|+ render(session, hints)\l}"];
 Status [label="{Status|+ render()\l}"];
 Board [label="{Board|+ render()\l}"];
 Hints [label="{Hints|+ render()\l}"];
+Gui [label="{GuiClient| - game: GameSession\l|+ run()\l- drawBoard() / drawModal()\l- click() / execute()\l}"];
+Gui -> Session [arrowtail=diamond,dir=back];
 Client -> Session [arrowtail=diamond,dir=back];
 Client -> View [arrowtail=diamond,dir=back];
 Client -> Builder [style=dashed,label="construct once"];

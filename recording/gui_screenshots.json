@@ -1,0 +1,17 @@
+[
+  "01_ready",
+  "02_invalid",
+  "03_win",
+  "04_saved",
+  "05_loaded",
+  "06_hide",
+  "07_capture",
+  "08_suicide",
+  "09_score",
+  "10_ko",
+  "11_bad_load",
+  "12_draw",
+  "13_undo",
+  "14_large",
+  "15_resized"
+]

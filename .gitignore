@@ -4,3 +4,4 @@
 /recording/*.log
 /tools/xkbcomp
 *.tmp.*
+/arena_gui
