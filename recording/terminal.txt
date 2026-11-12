@@ -1,0 +1,976 @@
+start gomoku 7
+ERROR: board size must be 8..19
+=== Board Arena | none ===
+No game. start gomoku 8 / start go 9
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> start gomoku 8
+OK: start gomoku 8
+=== Board Arena | gomoku ===
+Size 8 | actions 0 | undo 0/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 1 1
+OK: play 1 1
+=== Board Arena | gomoku ===
+Size 8 | actions 1 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  X  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 1 1
+ERROR: intersection occupied
+=== Board Arena | gomoku ===
+Size 8 | actions 1 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  X  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 99 1
+ERROR: coordinates outside board
+=== Board Arena | gomoku ===
+Size 8 | actions 1 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  X  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> pass
+ERROR: Gomoku does not allow pass
+=== Board Arena | gomoku ===
+Size 8 | actions 1 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  X  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> hints off
+OK: hints off
+=== Board Arena | gomoku ===
+Size 8 | actions 1 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  X  .  .  .  .  .  .  .
+arena> hints on
+OK: hints on
+=== Board Arena | gomoku ===
+Size 8 | actions 1 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  X  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 1 2
+OK: play 1 2
+=== Board Arena | gomoku ===
+Size 8 | actions 2 | undo 0/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  .  .  .  .  .  .  .
+  1  X  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 2 1
+OK: play 2 1
+=== Board Arena | gomoku ===
+Size 8 | actions 3 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  .  .  .  .  .  .  .
+  1  X  X  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 2 2
+OK: play 2 2
+=== Board Arena | gomoku ===
+Size 8 | actions 4 | undo 0/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  O  .  .  .  .  .  .
+  1  X  X  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 3 1
+OK: play 3 1
+=== Board Arena | gomoku ===
+Size 8 | actions 5 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  O  .  .  .  .  .  .
+  1  X  X  X  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 3 2
+OK: play 3 2
+=== Board Arena | gomoku ===
+Size 8 | actions 6 | undo 0/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  O  O  .  .  .  .  .
+  1  X  X  X  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 4 1
+OK: play 4 1
+=== Board Arena | gomoku ===
+Size 8 | actions 7 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  O  O  .  .  .  .  .
+  1  X  X  X  X  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 4 2
+OK: play 4 2
+=== Board Arena | gomoku ===
+Size 8 | actions 8 | undo 0/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  O  O  O  .  .  .  .
+  1  X  X  X  X  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 5 1
+OK: play 5 1
+=== Board Arena | gomoku ===
+Size 8 | actions 9 | undo 0/3 | passes 0
+ENDED: BLACK wins (five or more)
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  O  O  O  .  .  .  .
+  1  X  X  X  X  X  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> show
+OK: show
+=== Board Arena | gomoku ===
+Size 8 | actions 9 | undo 0/3 | passes 0
+ENDED: BLACK wins (five or more)
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  O  O  O  .  .  .  .
+  1  X  X  X  X  X  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> undo
+OK: undo
+=== Board Arena | gomoku ===
+Size 8 | actions 8 | undo 1/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  O  O  O  .  .  .  .
+  1  X  X  X  X  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> save saves/gomoku.save
+OK: save saves/gomoku.save
+=== Board Arena | gomoku ===
+Size 8 | actions 8 | undo 1/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  O  O  O  .  .  .  .
+  1  X  X  X  X  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> restart
+OK: restart
+=== Board Arena | gomoku ===
+Size 8 | actions 0 | undo 0/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> load saves/gomoku.save
+OK: load saves/gomoku.save
+=== Board Arena | gomoku ===
+Size 8 | actions 8 | undo 1/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  O  O  O  .  .  .  .
+  1  X  X  X  X  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> undo
+OK: undo
+=== Board Arena | gomoku ===
+Size 8 | actions 7 | undo 2/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  O  O  .  .  .  .  .
+  1  X  X  X  X  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> undo
+OK: undo
+=== Board Arena | gomoku ===
+Size 8 | actions 6 | undo 3/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  O  O  .  .  .  .  .
+  1  X  X  X  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> undo
+ERROR: undo limit reached (3 per game)
+=== Board Arena | gomoku ===
+Size 8 | actions 6 | undo 3/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  O  O  .  .  .  .  .
+  1  X  X  X  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> save missing_dir/fail.save
+ERROR: cannot create save file
+=== Board Arena | gomoku ===
+Size 8 | actions 6 | undo 3/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  O  O  .  .  .  .  .
+  1  X  X  X  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> load saves/corrupt.save
+ERROR: illegal Go move / engine: ? illegal move
+
+=== Board Arena | gomoku ===
+Size 8 | actions 6 | undo 3/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  O  O  .  .  .  .  .
+  1  X  X  X  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> nonsense
+ERROR: unknown command; type help
+=== Board Arena | gomoku ===
+Size 8 | actions 6 | undo 3/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  O  O  .  .  .  .  .
+  1  X  X  X  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> resign
+OK: resign
+=== Board Arena | gomoku ===
+Size 8 | actions 7 | undo 3/3 | passes 0
+ENDED: WHITE wins (BLACK resigned)
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  O  O  O  .  .  .  .  .
+  1  X  X  X  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> start go 8
+OK: start go 8
+=== Board Arena | go ===
+Size 8 | actions 0 | undo 0/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 1 2
+OK: play 1 2
+=== Board Arena | go ===
+Size 8 | actions 1 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  X  .  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 1 1
+OK: play 1 1
+=== Board Arena | go ===
+Size 8 | actions 2 | undo 0/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  X  .  .  .  .  .  .  .
+  1  O  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 2 1
+OK: play 2 1
+=== Board Arena | go ===
+Size 8 | actions 3 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  X  .  .  .  .  .  .  .
+  1  .  X  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> show
+OK: show
+=== Board Arena | go ===
+Size 8 | actions 3 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  X  .  .  .  .  .  .  .
+  1  .  X  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 1 1
+ERROR: illegal Go move / engine: ? illegal move
+
+=== Board Arena | go ===
+Size 8 | actions 3 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  X  .  .  .  .  .  .  .
+  1  .  X  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> restart
+OK: restart
+=== Board Arena | go ===
+Size 8 | actions 0 | undo 0/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 2 3
+OK: play 2 3
+=== Board Arena | go ===
+Size 8 | actions 1 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  X  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 3 3
+OK: play 3 3
+=== Board Arena | go ===
+Size 8 | actions 2 | undo 0/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  X  O  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 4 3
+OK: play 4 3
+=== Board Arena | go ===
+Size 8 | actions 3 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  X  O  X  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 2 2
+OK: play 2 2
+=== Board Arena | go ===
+Size 8 | actions 4 | undo 0/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  X  O  X  .  .  .  .
+  2  .  O  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 3 4
+OK: play 3 4
+=== Board Arena | go ===
+Size 8 | actions 5 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  X  .  .  .  .  .
+  3  .  X  O  X  .  .  .  .
+  2  .  O  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 4 2
+OK: play 4 2
+=== Board Arena | go ===
+Size 8 | actions 6 | undo 0/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  X  .  .  .  .  .
+  3  .  X  O  X  .  .  .  .
+  2  .  O  .  O  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 8 8
+OK: play 8 8
+=== Board Arena | go ===
+Size 8 | actions 7 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  X
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  X  .  .  .  .  .
+  3  .  X  O  X  .  .  .  .
+  2  .  O  .  O  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 3 1
+OK: play 3 1
+=== Board Arena | go ===
+Size 8 | actions 8 | undo 0/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  X
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  X  .  .  .  .  .
+  3  .  X  O  X  .  .  .  .
+  2  .  O  .  O  .  .  .  .
+  1  .  .  O  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 3 2
+OK: play 3 2
+=== Board Arena | go ===
+Size 8 | actions 9 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  X
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  X  .  .  .  .  .
+  3  .  X  .  X  .  .  .  .
+  2  .  O  X  O  .  .  .  .
+  1  .  .  O  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 3 3
+ERROR: illegal Go move / engine: ? illegal move
+
+=== Board Arena | go ===
+Size 8 | actions 9 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  X
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  X  .  .  .  .  .
+  3  .  X  .  X  .  .  .  .
+  2  .  O  X  O  .  .  .  .
+  1  .  .  O  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> save saves/go_ko.save
+OK: save saves/go_ko.save
+=== Board Arena | go ===
+Size 8 | actions 9 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  X
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  X  .  .  .  .  .
+  3  .  X  .  X  .  .  .  .
+  2  .  O  X  O  .  .  .  .
+  1  .  .  O  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> restart
+OK: restart
+=== Board Arena | go ===
+Size 8 | actions 0 | undo 0/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> load saves/go_ko.save
+OK: load saves/go_ko.save
+=== Board Arena | go ===
+Size 8 | actions 9 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  X
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  X  .  .  .  .  .
+  3  .  X  .  X  .  .  .  .
+  2  .  O  X  O  .  .  .  .
+  1  .  .  O  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 3 3
+ERROR: illegal Go move / engine: ? illegal move
+
+=== Board Arena | go ===
+Size 8 | actions 9 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  X
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  X  .  .  .  .  .
+  3  .  X  .  X  .  .  .  .
+  2  .  O  X  O  .  .  .  .
+  1  .  .  O  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> restart
+OK: restart
+=== Board Arena | go ===
+Size 8 | actions 0 | undo 0/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 4 4
+OK: play 4 4
+=== Board Arena | go ===
+Size 8 | actions 1 | undo 0/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .
+  4  .  .  .  X  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 5 5
+OK: play 5 5
+=== Board Arena | go ===
+Size 8 | actions 2 | undo 0/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  O  .  .  .
+  4  .  .  .  X  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> pass
+OK: pass
+=== Board Arena | go ===
+Size 8 | actions 3 | undo 0/3 | passes 1
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  O  .  .  .
+  4  .  .  .  X  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> pass
+OK: pass
+=== Board Arena | go ===
+Size 8 | actions 4 | undo 0/3 | passes 2
+ENDED: Area score: BLACK 1 / WHITE 1 + 7.5 = 8.5; WHITE wins by 7.5
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  O  .  .  .
+  4  .  .  .  X  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> save saves/ended_go.save
+OK: save saves/ended_go.save
+=== Board Arena | go ===
+Size 8 | actions 4 | undo 0/3 | passes 2
+ENDED: Area score: BLACK 1 / WHITE 1 + 7.5 = 8.5; WHITE wins by 7.5
+     1  2  3  4  5  6  7  8
+  8  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .
+  5  .  .  .  .  O  .  .  .
+  4  .  .  .  X  .  .  .  .
+  3  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> start gomoku 19
+OK: start gomoku 19
+=== Board Arena | gomoku ===
+Size 19 | actions 0 | undo 0/3 | passes 0
+Turn: BLACK [X]
+     1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19
+ 19  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 18  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 17  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 16  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 15  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 14  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 13  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 12  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 11  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 10  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  9  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  8  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> resign
+OK: resign
+=== Board Arena | gomoku ===
+Size 19 | actions 1 | undo 0/3 | passes 0
+ENDED: WHITE wins (BLACK resigned)
+     1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19
+ 19  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 18  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 17  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 16  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 15  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 14  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 13  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 12  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 11  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+ 10  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  9  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  8  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  7  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  6  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  5  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  4  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  3  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  2  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+  1  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> load saves/draw.save
+OK: load saves/draw.save
+=== Board Arena | gomoku ===
+Size 8 | actions 64 | undo 0/3 | passes 0
+ENDED: DRAW: full board
+     1  2  3  4  5  6  7  8
+  8  X  X  O  O  X  X  O  O
+  7  O  O  X  X  O  O  X  X
+  6  X  X  O  O  X  X  O  O
+  5  O  O  X  X  O  O  X  X
+  4  X  X  O  O  X  X  O  O
+  3  O  O  X  X  O  O  X  X
+  2  X  X  O  O  X  X  O  O
+  1  O  O  X  X  O  O  X  X
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> play 1 1
+ERROR: no active game
+=== Board Arena | gomoku ===
+Size 8 | actions 64 | undo 0/3 | passes 0
+ENDED: DRAW: full board
+     1  2  3  4  5  6  7  8
+  8  X  X  O  O  X  X  O  O
+  7  O  O  X  X  O  O  X  X
+  6  X  X  O  O  X  X  O  O
+  5  O  O  X  X  O  O  X  X
+  4  X  X  O  O  X  X  O  O
+  3  O  O  X  X  O  O  X  X
+  2  X  X  O  O  X  X  O  O
+  1  O  O  X  X  O  O  X  X
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> undo
+OK: undo
+=== Board Arena | gomoku ===
+Size 8 | actions 63 | undo 1/3 | passes 0
+Turn: WHITE [O]
+     1  2  3  4  5  6  7  8
+  8  X  X  O  O  X  X  O  .
+  7  O  O  X  X  O  O  X  X
+  6  X  X  O  O  X  X  O  O
+  5  O  O  X  X  O  O  X  X
+  4  X  X  O  O  X  X  O  O
+  3  O  O  X  X  O  O  X  X
+  2  X  X  O  O  X  X  O  O
+  1  O  O  X  X  O  O  X  X
+start go|gomoku 8..19 | restart | play x y | pass (Go)
+undo (3/game) | resign | save/load "file" | hints on/off | show | help | quit
+arena> quit
+Bye

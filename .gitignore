@@ -1,0 +1,6 @@
+/arena
+/vendor/
+/recording/*.mp4
+/recording/*.log
+/tools/xkbcomp
+*.tmp.*

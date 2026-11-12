@@ -1,0 +1,66 @@
+[
+  {
+    "name": "01_size",
+    "seconds": 1.7526740819448605
+  },
+  {
+    "name": "02_occupied",
+    "seconds": 7.009778784005903
+  },
+  {
+    "name": "03_hide",
+    "seconds": 12.266898246947676
+  },
+  {
+    "name": "04_win",
+    "seconds": 27.088650731020607
+  },
+  {
+    "name": "05_load",
+    "seconds": 35.400493943016045
+  },
+  {
+    "name": "06_undo_limit",
+    "seconds": 40.66218077100348
+  },
+  {
+    "name": "07_bad_load",
+    "seconds": 44.167886932962574
+  },
+  {
+    "name": "08_resign",
+    "seconds": 47.67251054593362
+  },
+  {
+    "name": "09_capture",
+    "seconds": 56.43595700094011
+  },
+  {
+    "name": "10_suicide",
+    "seconds": 58.18971879698802
+  },
+  {
+    "name": "11_ko",
+    "seconds": 73.3676497170236
+  },
+  {
+    "name": "12_ko_loaded",
+    "seconds": 81.68666499201208
+  },
+  {
+    "name": "13_score",
+    "seconds": 92.75966587592848
+  },
+  {
+    "name": "14_large",
+    "seconds": 97.56680703395978
+  },
+  {
+    "name": "15_draw",
+    "seconds": 102.3732271019835
+  },
+  {
+    "name": "16_draw_undo",
+    "seconds": 107.18403500097338
+  }
+]

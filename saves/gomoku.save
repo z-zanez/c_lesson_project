@@ -1,0 +1,10 @@
+OOP_BOARD 1
+gomoku 8 1 8
+play 1 1
+play 1 2
+play 2 1
+play 2 2
+play 3 1
+play 3 2
+play 4 1
+play 4 2
