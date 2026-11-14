@@ -5,3 +5,5 @@
 /tools/xkbcomp
 *.tmp.*
 /arena_gui
+/tmp/
+__pycache__/
