@@ -22,7 +22,7 @@ x=app=video=None
 try:
     x=subprocess.Popen([str(root/'vendor/root/usr/bin/Xvfb'),':188','-screen','0','1120x820x24','-nolisten','tcp','-fp',str(root/'vendor/root/usr/share/fonts/X11/misc')],env=env,stdout=subprocess.DEVNULL,stderr=open('recording/gui_xvfb.log','w'));time.sleep(2)
     app=subprocess.Popen(['./arena_gui'],env=env,stdout=open('recording/gui.log','w'),stderr=subprocess.STDOUT);time.sleep(2)
-    wid=run('search','--name','Board Arena').splitlines()[0];run('windowfocus',wid)
+    wid=run('search','--name','棋类对战平台').splitlines()[0];run('windowfocus',wid)
     video=subprocess.Popen([ff,'-y','-f','x11grab','-framerate','12','-video_size','1120x820','-i',':188','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','recording/demo.mp4'],env=env,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=open('recording/gui_ffmpeg.log','w'));time.sleep(1)
     shot('01_ready');click(900,285);move(1,1);move(1,1);shot('02_invalid')
     for pt in [(1,2),(2,1),(2,2),(3,1),(3,2),(4,1),(4,2),(5,1)]:move(*pt)
