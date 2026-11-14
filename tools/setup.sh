@@ -14,5 +14,11 @@ if [ ! -f vendor/fonts/wqy-microhei.ttc ]; then
     cp vendor/root/usr/share/fonts/truetype/wqy/wqy-microhei.ttc vendor/fonts/
     cp vendor/root/usr/share/doc/fonts-wqy-microhei/copyright vendor/fonts/COPYING
 fi
+if [ ! -f vendor/fonts/ukai.ttc ]; then
+    (cd vendor; apt download fonts-arphic-ukai; for package in fonts-arphic-ukai_*.deb; do dpkg-deb -x "$package" root; done)
+    mkdir -p vendor/fonts
+    cp vendor/root/usr/share/fonts/truetype/arphic/ukai.ttc vendor/fonts/
+    cp vendor/root/usr/share/doc/fonts-arphic-ukai/copyright vendor/fonts/UKAI-COPYING
+fi
 make
 echo '准备完成，请在项目根目录运行 ./arena_gui。'

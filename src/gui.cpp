@@ -45,23 +45,23 @@ static string chinese(string value){
 // The graphical client reads immutable state and sends operations to GameSession.
 class GuiClient {
     GameSession game;
-    Display* display=nullptr;Window window{};GC gc{};Pixmap frame{};XftFont* font=nullptr;XftDraw* textLayer=nullptr;
+    Display* display=nullptr;Window window{};GC gc{};Pixmap frame{};XftFont* font=nullptr;XftFont* titleFont=nullptr;XftDraw* textLayer=nullptr;
     Atom closeMessage{};int width=1120,height=820;bool running=true,hints=true;
     vector<Button> buttons;string selected="gomoku",feedback="请选择棋种并开始对局。";
     int selectedSize=9;bool error=false;
     string modal,path="saves/gui.save";size_t page=0;vector<string> files;
     int bx=60,by=130,side=600;double step=75;
-    unsigned long bg{},ink{},muted{},accent{},line{},paper{},boardColor{},danger{},white{},black{};
+    unsigned long bg{},ink{},muted{},accent{},line{},paper{},boardColor{},danger{},white{},black{},jade{},grid{},rim{},shadow{};
     unsigned long color(const char* hex){XColor c{};XParseColor(display,DefaultColormap(display,0),hex,&c);XAllocColor(display,DefaultColormap(display,0),&c);return c.pixel;}
     void fill(Rect r,unsigned long c){XSetForeground(display,gc,c);XFillRectangle(display,frame,gc,r.x,r.y,r.w,r.h);}
     int textWidth(const string& s){XGlyphInfo extent{};XftTextExtentsUtf8(display,font,reinterpret_cast<const FcChar8*>(s.data()),int(s.size()),&extent);return extent.xOff;}
     static size_t nextChar(const string& s,size_t at){++at;while(at<s.size()&&(static_cast<unsigned char>(s[at])&0xc0)==0x80)++at;return at;}
     size_t fitting(const string& s,int pixels){size_t end=0;while(end<s.size()){size_t next=nextChar(s,end);if(textWidth(s.substr(0,next))>pixels)break;end=next;}return end;}
-    void text(int x,int y,const string& s,unsigned long c){
+    void text(int x,int y,const string& s,unsigned long c,XftFont* face=nullptr){
         string clean=s;for(char& ch:clean)if(static_cast<unsigned char>(ch)<32)ch=' ';
         XColor rgb{};rgb.pixel=c;XQueryColor(display,DefaultColormap(display,0),&rgb);
         XftColor color{c,{rgb.red,rgb.green,rgb.blue,65535}};
-        XftDrawStringUtf8(textLayer,&color,font,x,y,reinterpret_cast<const FcChar8*>(clean.data()),int(clean.size()));
+        XftDrawStringUtf8(textLayer,&color,face?face:font,x,y,reinterpret_cast<const FcChar8*>(clean.data()),int(clean.size()));
     }
     void rule(int x1,int y1,int x2,int y2,unsigned long c){XSetForeground(display,gc,c);XDrawLine(display,frame,gc,x1,y1,x2,y2);}
     void border(Rect r,unsigned long c){XSetForeground(display,gc,c);XDrawRectangle(display,frame,gc,r.x,r.y,r.w,r.h);}
@@ -70,9 +70,12 @@ class GuiClient {
             text(x,y+n*21,value.substr(0,len),c);value.erase(0,len);while(!value.empty()&&value[0]==' ')value.erase(0,1);}
     }
     void button(Rect r,string label,function<void()> action,bool enabled=true,bool active=false){
-        fill(r,active?accent:paper);border(r,enabled?line:bg);
+        bool selected=active&&enabled;
+        fill(r,selected?accent:(enabled?paper:bg));border(r,selected?accent:line);
+        if(selected)border({r.x+3,r.y+3,r.w-6,r.h-6},paper);
         string shown=textWidth(label)>r.w-24?label.substr(0,fitting(label,r.w-24-textWidth("...")))+"...":label;
-        text(r.x+12,r.y+r.h/2+5,shown,enabled?(active?white:ink):muted);
+        int tx=r.w>400?r.x+12:r.x+(r.w-textWidth(shown))/2;
+        text(tx,r.y+r.h/2+5,shown,enabled?(selected?white:ink):muted);
         buttons.push_back({r,move(label),move(action),enabled});
     }
     void execute(const string& label,const function<void()>& operation){
@@ -87,6 +90,7 @@ class GuiClient {
         if(ok)modal.clear();
     }
     void stone(int x,int y,int c,int radius){
+        XSetForeground(display,gc,shadow);XFillArc(display,frame,gc,x-radius+2,y-radius+3,2*radius,2*radius,0,360*64);
         XSetForeground(display,gc,c==1?black:white);XFillArc(display,frame,gc,x-radius,y-radius,2*radius,2*radius,0,360*64);
         XSetForeground(display,gc,c==1?ink:muted);XDrawArc(display,frame,gc,x-radius,y-radius,2*radius,2*radius,0,360*64);
         XSetForeground(display,gc,c==1?muted:paper);XDrawArc(display,frame,gc,x-radius+3,y-radius+3,2*radius-6,2*radius-6,45*64,90*64);
@@ -94,15 +98,27 @@ class GuiClient {
     void drawBoard(){
         int n=game.exists()?game.state().size:selectedSize;
         side=min(width-400,height-270);bx=50+(width-350-100-side)/2;by=125;step=double(side)/(n-1);
+        fill({bx-21,by-20,side+48,side+48},shadow);
         fill({bx-24,by-24,side+48,side+48},boardColor);
-        for(int i=0;i<n;++i){int p=int(i*step);rule(bx+p,by,bx+p,by+side,line);rule(bx,by+p,bx+side,by+p,line);
+        border({bx-24,by-24,side+48,side+48},rim);
+        border({bx-19,by-19,side+38,side+38},rim);
+        for(int i=0;i<n;++i){int p=int(i*step);rule(bx+p,by,bx+p,by+side,grid);rule(bx,by+p,bx+side,by+p,grid);
             text(bx+p-5,by+side+45,to_string(i+1),muted);text(bx-43,by+side-p+5,to_string(i+1),muted);}
+        // Familiar star points are visual landmarks, independent of game rules.
+        if(n==9||n==13||n==19){
+            int low=n==9?2:3,high=n-1-low,mid=n/2;
+            vector<pair<int,int>> stars{{low,low},{low,high},{high,low},{high,high},{mid,mid}};
+            if(n==19)for(auto p:vector<pair<int,int>>{{low,mid},{high,mid},{mid,low},{mid,high}})stars.push_back(p);
+            XSetForeground(display,gc,grid);
+            for(auto p:stars){int sx=bx+int(p.first*step),sy=by+int(p.second*step);XFillArc(display,frame,gc,sx-3,sy-3,6,6,0,360*64);}
+        }
         if(game.exists())for(int y=1;y<=n;++y)for(int x=1;x<=n;++x){int c=game.state().cells[(y-1)*n+x-1];
             if(c)stone(bx+int((x-1)*step),by+side-int((y-1)*step),c,max(7,int(step*.40)));}
     }
     void drawModal(){
         buttons.clear();int x=(width-620)/2,y=(height-480)/2;
-        fill({x-8,y-8,636,496},line);fill({x,y,620,480},paper);
+        fill({x-8,y-8,636,496},jade);fill({x,y,620,480},paper);
+        rule(x+25,y+47,x+595,y+47,line);fill({x+25,y+46,42,3},accent);
         if(modal=="restart"||modal=="resign"){
             text(x+25,y+40,modal=="restart"?"确认重新开始当前对局？":"确认认输？",ink);
             wrapped(x+25,y+85,modal=="restart"?"当前棋盘将清空，悔棋次数将重置。":"当前行棋方认输，对局将立即结束。",57,muted);
@@ -125,9 +141,12 @@ class GuiClient {
         if(frame)XFreePixmap(display,frame);
         frame=XCreatePixmap(display,window,width,height,DefaultDepth(display,0));buttons.clear();fill({0,0,width,height},bg);
         textLayer=XftDrawCreate(display,frame,DefaultVisual(display,0),DefaultColormap(display,0));
-        text(35,38,"棋类对战平台",ink);text(35,66,"五子棋 / 围棋",accent);rule(30,85,width-30,85,line);
+        fill({35,23,42,46},accent);border({38,26,36,40},paper);
+        text(40,56,"弈",white,titleFont);
+        text(94,48,"棋类对战平台",ink,titleFont);text(96,72,"五子棋 / 围棋",jade);
+        rule(30,85,width-30,85,line);fill({30,84,47,3},accent);
         drawBoard();int x=width-305,y=115;
-        text(x,y,"新对局",muted);
+        text(x,y,"新对局",jade);rule(x+66,y-6,x+260,y-6,line);
         button({x,y+17,125,38},"五子棋",[&]{selected="gomoku";},true,selected=="gomoku");
         button({x+135,y+17,125,38},"围棋",[&]{selected="go";},true,selected=="go");
         text(x,y+85,"棋盘尺寸",muted);
@@ -138,7 +157,7 @@ class GuiClient {
         button({x,y+151,260,40},"开始对局",[&]{execute("新对局已开始。",[&]{game.start(selected,selectedSize);});},!active,true);
         rule(x,y+212,x+260,y+212,line);
         string state=game.exists()?(game.state().ended?"对局已结束":game.state().turn==1?"轮到黑方":"轮到白方"):"准备就绪";
-        text(x,y+242,state,accent);
+        text(x,y+242,state,jade);
         if(game.exists()){
             text(x,y+269,string(game.type()=="go"?"围棋":"五子棋")+" | "+to_string(game.state().size)+" x "+to_string(game.state().size),ink);
             text(x,y+294,"动作 "+to_string(game.moves())+" | 已悔棋 "+to_string(game.undos())+"/3",muted);
@@ -153,7 +172,7 @@ class GuiClient {
         button({x,y+459,260,36},hints?"[x] 操作提示":"[ ] 操作提示",[&]{hints=!hints;});
         if(hints)wrapped(x,y+523,"黑方先行，双方轮流落子。围棋死子提净后连续虚着两次结束，白方贴 7.5 点。",29,muted,5);
         int fy=height-60;
-        if(game.exists()&&game.state().ended)wrapped(35,fy-15,chinese(game.state().result),(width-80)/9,accent,1);
+        if(game.exists()&&game.state().ended)wrapped(35,fy-15,chinese(game.state().result),(width-80)/9,jade,1);
         wrapped(35,fy+14,feedback,(width-80)/9,error?danger:ink,2);
         if(!modal.empty())drawModal();
         XCopyArea(display,frame,window,gc,0,0,width,height,0,0);XFlush(display);
@@ -185,10 +204,14 @@ public:
         font=XftFontOpenName(display,0,"WenQuanYi Micro Hei:pixelsize=17");
         require(font,"无法加载中文字体。");
         require(XftCharExists(display,font,0x68cb),"当前字体缺少中文字符。");
-        bg=color("#f1f4f3");paper=color("#ffffff");boardColor=color("#e2e9e1");ink=color("#202b28");muted=color("#65716c");accent=color("#136c56");line=color("#a0afa5");danger=color("#a72d35");white=color("#fafafa");black=color("#18201d");
+        require(FcConfigAppFontAddFile(nullptr,reinterpret_cast<const FcChar8*>("vendor/fonts/ukai.ttc")),"无法加载楷体标题字体，请先运行依赖准备脚本。");
+        titleFont=XftFontOpenName(display,0,"AR PL UKai CN:pixelsize=32");
+        require(titleFont&&XftCharExists(display,titleFont,0x5f08),"无法加载楷体标题字体。");
+        bg=color("#f2f5f4");paper=color("#ffffff");boardColor=color("#dfc495");ink=color("#293534");muted=color("#65716d");accent=color("#9b3d35");line=color("#bac5c0");danger=color("#a32c30");white=color("#fafbf9");black=color("#202725");
+        jade=color("#43665e");grid=color("#8b7859");rim=color("#b49b70");shadow=color("#bac0b7");
         XMapWindow(display,window);
     }
-    ~GuiClient(){if(display){if(textLayer)XftDrawDestroy(textLayer);if(frame)XFreePixmap(display,frame);if(font)XftFontClose(display,font);XFreeGC(display,gc);XDestroyWindow(display,window);XCloseDisplay(display);}}
+    ~GuiClient(){if(display){if(textLayer)XftDrawDestroy(textLayer);if(frame)XFreePixmap(display,frame);if(titleFont)XftFontClose(display,titleFont);if(font)XftFontClose(display,font);XFreeGC(display,gc);XDestroyWindow(display,window);XCloseDisplay(display);}}
     void run(){while(running){XEvent e;XNextEvent(display,&e);
         if(e.type==ClientMessage&&Atom(e.xclient.data.l[0])==closeMessage)running=false;
         else if(e.type==ConfigureNotify){width=max(1000,e.xconfigure.width);height=max(800,e.xconfigure.height);}
