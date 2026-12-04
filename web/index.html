@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>弈 · 棋类对战平台</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <span class="seal">弈</span>
+      <div>
+        <h1>棋类对战平台</h1>
+        <p>五子棋 · 围棋 · 黑白棋</p>
+      </div>
+      <nav>
+        <button id="matchTab" class="active">对弈</button
+        ><button id="recordsTab">棋谱</button
+        ><button id="accountTab">账户</button>
+      </nav>
+      <span id="connection">连接中</span>
+    </header>
+    <main>
+      <section class="game">
+        <div class="boardhead">
+          <h2 id="gameTitle">黑白棋</h2>
+          <span id="roomLabel">本地对弈</span
+          ><button id="copyRoom" title="复制房间号" hidden>
+            <img src="icons/copy.svg" alt="复制" />
+          </button>
+        </div>
+        <div class="players">
+          <article id="blackPlayer"></article>
+          <div id="turn">准备就绪</div>
+          <article id="whitePlayer"></article>
+        </div>
+        <div class="boardwrap">
+          <canvas
+            id="board"
+            width="760"
+            height="760"
+            aria-label="棋盘"
+          ></canvas>
+        </div>
+        <div class="result" id="result"></div>
+        <div class="notice" id="notice" role="status">请选择对局设置</div>
+      </section>
+      <aside>
+        <section id="matchPanel">
+          <h2>开局</h2>
+          <label
+            >棋种<select id="kind">
+              <option value="reversi">黑白棋</option>
+              <option value="gomoku">五子棋</option>
+              <option value="go">围棋</option>
+            </select></label
+          >
+          <div class="row">
+            <label
+              >棋盘尺寸<input
+                id="size"
+                type="number"
+                min="8"
+                max="19"
+                value="8"
+                disabled /></label
+            ><label
+              >对战方式<select id="mode">
+                <option value="local">同屏对弈</option>
+                <option value="network">网络对弈</option>
+              </select></label
+            >
+          </div>
+          <div id="aiOptions">
+            <label
+              >黑方<select id="blackAI">
+                <option value="0">玩家</option>
+                <option value="1">一级 AI · 随机</option>
+                <option value="2">二级 AI · 贪心评分</option>
+                <option value="3">三级 AI · MCTS</option>
+              </select></label
+            ><label
+              >白方<select id="whiteAI">
+                <option value="0">玩家</option>
+                <option value="1">一级 AI · 随机</option>
+                <option value="2">二级 AI · 贪心评分</option>
+                <option value="3">三级 AI · MCTS</option>
+              </select></label
+            >
+          </div>
+          <div id="networkOptions" hidden>
+            <label
+              >我的执子<select id="side">
+                <option value="1">黑方先手</option>
+                <option value="2">白方后手</option>
+              </select></label
+            ><label
+              >房间号<input
+                id="roomInput"
+                maxlength="32"
+                placeholder="对方的房间号" /></label
+            ><button id="join">加入房间</button>
+          </div>
+          <button id="create" class="primary">开始对局</button>
+          <hr />
+          <h2>棋局操作 <small id="steps">0 步</small></h2>
+          <div class="tools">
+            <button id="undo" title="悔棋">
+              <img src="icons/undo-2.svg" alt="悔棋" /></button
+            ><button id="restart" title="重新开始">
+              <img src="icons/rotate-ccw.svg" alt="重新开始" /></button
+            ><button id="pause" title="暂停或恢复">
+              <img src="icons/pause.svg" alt="暂停或恢复" /></button
+            ><button id="save" title="保存棋谱">
+              <img src="icons/save.svg" alt="保存棋谱" />
+            </button>
+          </div>
+          <div class="row">
+            <button id="pass">虚着</button><button id="resign">认输</button>
+          </div>
+          <label class="check"
+            ><input type="checkbox" id="hints" checked />显示合法落点</label
+          >
+          <p class="muted" id="ruleText">黑白棋 · 无合法落点时自动弃权</p>
+        </section>
+        <section id="recordsPanel" hidden>
+          <h2>
+            我的棋谱
+            <button id="refreshRecords" title="刷新">
+              <img src="icons/refresh-cw.svg" alt="刷新" />
+            </button>
+          </h2>
+          <div id="archives"></div>
+          <div id="replayPanel" hidden>
+            <hr />
+            <h2 id="replayTitle">回放</h2>
+            <input id="timeline" type="range" min="0" max="0" value="0" />
+            <div class="row">
+              <button id="prev" title="上一步">
+                <img src="icons/skip-back.svg" alt="上一步" /></button
+              ><button id="autoplay" title="播放或暂停">
+                <img src="icons/play.svg" alt="播放或暂停" /></button
+              ><button id="next" title="下一步">
+                <img src="icons/skip-forward.svg" alt="下一步" />
+              </button>
+            </div>
+            <p id="replayStep"></p>
+            <button id="exitReplay">返回当前对局</button>
+          </div>
+        </section>
+        <section id="accountsPanel" hidden>
+          <h2>玩家账户</h2>
+          <label
+            >登录位置<select id="accountSlot">
+              <option value="0">黑方 / 网络玩家</option>
+              <option value="1">白方</option>
+            </select></label
+          >
+          <form id="authForm">
+            <label
+              >用户名<input
+                id="username"
+                autocomplete="username"
+                required
+                minlength="2"
+                maxlength="48" /></label
+            ><label
+              >密码<input
+                id="password"
+                type="password"
+                autocomplete="current-password"
+                required
+                minlength="8"
+                maxlength="128"
+            /></label>
+            <div class="row">
+              <button type="submit" class="primary">登录</button
+              ><button type="button" id="register">注册并登录</button>
+            </div>
+          </form>
+          <div id="accountInfo"></div>
+          <button id="logout">退出所选账号</button>
+        </section>
+      </aside>
+    </main>
+    <dialog id="modal">
+      <form method="dialog">
+        <h2 id="modalTitle"></h2>
+        <p id="modalText"></p>
+        <input id="modalInput" maxlength="60" />
+        <div class="row">
+          <button value="cancel">取消</button
+          ><button value="ok" class="primary">确认</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>

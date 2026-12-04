@@ -1,0 +1,23 @@
+digraph Stage2 {
+graph [rankdir=LR, bgcolor="white",nodesep=.45,ranksep=.65,fontname="DejaVu Sans"];
+node [shape=record,fontname="DejaVu Sans",fontsize=11,style=filled,fillcolor="#f2f5f4",color="#43665e"];
+edge [fontname="DejaVu Sans",fontsize=9,color="#43665e"];
+Web [label="Browser Client|Chinese GUI / Canvas|HTTP commands / replay cursor"];
+Platform [label="Platform (Facade)|clients / rooms / mutex|handle() / tick() / finish()"];
+Accounts [label="Accounts (Repository)|users / results|auth() / stats() / settle() / revoke()"];
+Match [label="Match|seats / levels / names|actions / frames / proposal|initialize() / apply() / legal()"];
+Legacy [label="GameSession (Adapter Target)|GomokuRules / GoRules|act() / undo() / legal()"];
+Position [label="ReversiPosition|board / turn / skipped|flips() / legal() / play()"];
+AI [label="ReversiAI (Strategy)|choose(position, rng)"];
+Random [label="RandomAI|uniform legal move"];
+Greedy [label="GreedyAI|max flipped stones"];
+MCTS [label="MctsAI|UCT / rollout / backpropagation"];
+Web -> Platform [label="HTTP / JSON"];
+Platform -> Match [arrowtail=diamond,dir=both,label="owns rooms"];
+Platform -> Accounts [arrowtail=diamond,dir=both];
+Match -> Legacy [label="legacy games"];
+Match -> Position [label="value state"];
+Platform -> AI [style=dashed,label="makeAI(level)"];
+Random -> AI [arrowhead=empty];Greedy -> AI [arrowhead=empty];MCTS -> AI [arrowhead=empty];
+AI -> Position [style=dashed,label="searches copies"];
+}

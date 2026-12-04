@@ -20,5 +20,10 @@ if [ ! -f vendor/fonts/ukai.ttc ]; then
     cp vendor/root/usr/share/fonts/truetype/arphic/ukai.ttc vendor/fonts/
     cp vendor/root/usr/share/doc/fonts-arphic-ukai/copyright vendor/fonts/UKAI-COPYING
 fi
+if [ ! -f vendor/root/usr/include/httplib.h ] || [ ! -f vendor/root/usr/include/nlohmann/json.hpp ]; then
+    (cd vendor; apt download libcpp-httplib-dev libcpp-httplib0 nlohmann-json3-dev; for package in libcpp-httplib-dev_*.deb libcpp-httplib0_*.deb nlohmann-json3-dev_*.deb; do dpkg-deb -x "$package" root; done)
+fi
+mkdir -p web/fonts data/replays
+cp vendor/fonts/ukai.ttc vendor/fonts/wqy-microhei.ttc web/fonts/
 make
-echo '准备完成，请在项目根目录运行 ./arena_gui。'
+echo '准备完成，请运行 ./arena_server 8788，并用浏览器打开服务器的 8788 端口。'

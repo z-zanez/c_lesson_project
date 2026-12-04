@@ -103,6 +103,7 @@ class GoRules final: public Rules {
     }
 public:
     string name()const override{return "go";}
+    vector<Action> legal(int turn){vector<Action> moves;istringstream in(engine.command(string("all_legal ")+(turn==1?"black":"white")));string v;while(in>>v)moves.push_back({"play",v[0]-'A'+1-(v[0]>'I'),stoi(v.substr(1))});return moves;}
     void reset(int n)override{engine.reset(n);}
     void play(Position& p,const Action& a)override{
         string color=p.turn==1?"black":"white";
@@ -139,6 +140,7 @@ public:
     string type()const{return rules?rules->name():"none";}
     int moves()const{return int(history.size());}
     int undos()const{return undoUsed;}
+    vector<Action> legal(){if(!exists()||position.ended)return {};if(type()=="go")return go.legal(position.turn);vector<Action> moves;for(int y=1;y<=position.size;++y)for(int x=1;x<=position.size;++x)if(!position.cells[(y-1)*position.size+x-1])moves.push_back({"play",x,y});return moves;}
     void start(const string& type,int n,bool restart=false){
         require(type=="go"||type=="gomoku","type must be go or gomoku");
         require(n>=8&&n<=19,"board size must be 8..19");

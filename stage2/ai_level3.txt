@@ -1,0 +1,21 @@
+game=1 level=3 color=1 black=37 white=27 winner=1
+game=2 level=3 color=2 black=21 white=43 winner=2
+game=3 level=3 color=1 black=39 white=25 winner=1
+game=4 level=3 color=2 black=17 white=47 winner=2
+game=5 level=3 color=1 black=56 white=8 winner=1
+game=6 level=3 color=2 black=18 white=46 winner=2
+game=7 level=3 color=1 black=49 white=15 winner=1
+game=8 level=3 color=2 black=15 white=49 winner=2
+game=9 level=3 color=1 black=48 white=16 winner=1
+game=10 level=3 color=2 black=27 white=37 winner=2
+game=11 level=3 color=1 black=45 white=19 winner=1
+game=12 level=3 color=2 black=21 white=43 winner=2
+game=13 level=3 color=1 black=49 white=15 winner=1
+game=14 level=3 color=2 black=21 white=43 winner=2
+game=15 level=3 color=1 black=47 white=17 winner=1
+game=16 level=3 color=2 black=24 white=40 winner=2
+game=17 level=3 color=1 black=45 white=19 winner=1
+game=18 level=3 color=2 black=19 white=45 winner=2
+game=19 level=3 color=1 black=54 white=10 winner=1
+game=20 level=3 color=2 black=12 white=52 winner=2
+SUMMARY level=3 wins=20 draws=0 losses=0 forced_passes=24 seconds=488.839

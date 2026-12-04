@@ -2,8 +2,14 @@
 /vendor/
 /recording/*.mp4
 /recording/*.log
+/recording/stage2_raw/
 /tools/xkbcomp
 *.tmp.*
 /arena_gui
 /tmp/
 __pycache__/
+/arena_server
+/data/
+/web/fonts/*.ttc
+/stage2/*.log
+/stage2/demo-info.json
